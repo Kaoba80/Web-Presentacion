@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peter Michel | Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="language-selector">
+        <button class="lang-btn" onclick="toggleLanguageMenu()" title="Cambiar idioma">🌐</button>
+        
+        <div class="lang-menu" id="lang-menu">
+            <button onclick="changeLanguage('es')">🇪🇸 Español</button>
+            <button onclick="changeLanguage('en')">🇬🇧 English</button>
+        </div>
+    </div>
+
+    <div id="loader">
+        <div class="loader-content">
+            <h1 class="loader-name">PETER TAPIA</h1>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <canvas id="particles"></canvas>
+
+    <header class="header reveal">
+        <h1 class="glow">PETER MICHEL</h1>
+        <h2>Tapia Santana</h2>
+        <p class="subtitle" data-i18n="subtitle">Técnico en Sistemas Microinformáticos y Redes</p>
+        <button class="theme-toggle" onclick="toggleTheme()" data-i18n="theme_btn">Modo Claro</button>
+    </header>
+
+    <section class="info-section">
+
+        <div class="dropdown reveal">
+            <div class="dropdown-header" onclick="toggleDropdown(this)">
+                <h3 data-i18n="prof_title">Perfil Profesional</h3>
+            </div>
+            <div class="dropdown-content">
+                <h4 data-i18n="prof_sub">Sobre mí</h4>
+                <p data-i18n="prof_desc">Soy una persona responsable, constante y con gran interés por el aprendizaje continuo en el ámbito tecnológico. Me adapto bien a entornos de trabajo en equipo y me motiva resolver problemas técnicos de manera eficiente.</p>
+            </div>
+        </div>
+
+        <div class="dropdown reveal">
+            <div class="dropdown-header" onclick="toggleDropdown(this)">
+                <h3 data-i18n="obj_title">Objetivo Profesional</h3>
+            </div>
+            <div class="dropdown-content">
+                <h4 data-i18n="obj_sub">Metas a futuro</h4>
+                <p data-i18n="obj_desc">Seguir desarrollándome en el sector tecnológico, especializándome en redes y sistemas, ampliando conocimientos en desarrollo y administración de infraestructuras.</p>
+            </div>
+        </div>
+
+        <div class="dropdown reveal">
+            <div class="dropdown-header" onclick="toggleDropdown(this)">
+                <h3 data-i18n="proj_title">Proyectos Personales</h3>
+            </div>
+            <div class="dropdown-content">
+                <h4 data-i18n="proj_sub">Laboratorio IT y Desarrollo</h4>
+                <ul>
+                    <li data-i18n="proj_1"><strong>Desarrollo Web:</strong> Creación y maquetación de este portfolio interactivo (HTML, CSS, JS).</li>
+                    <li data-i18n="proj_2"><strong>Resolución de Problemas:</strong> Investigación y aprendizaje autodidacta de nuevas tecnologías.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="dropdown reveal">
+            <div class="dropdown-header" onclick="toggleDropdown(this)">
+                <h3>;)</h3>
+            </div>
+            <div class="dropdown-content" style="text-align: center; justify-content: center; align-items: center;">
+                <h4 style="margin-bottom: 15px;" data-i18n="know_me">¡Conóceme!</h4>
+                <img src="img/Yo.jpg" alt="Peter Tapia" style="max-width: 100%; height: 200px; object-fit: cover; border-radius: 10px; box-shadow: 0 0 10px rgba(0,240,255,0.3);">
+            </div>
+        </div>
+
+    </section>
+
+    <section class="hobbies">
+
+        <h2 class="hobbies-title reveal" data-i18n="hobbies_title">HOBBIES</h2>
+
+        <div class="hobby-buttons reveal">
+            <button onclick="cambiarTema('minecraft')">
+                <img src="img/minecraft.png" alt="Minecraft" loading="lazy">
+            </button>
+
+            <button onclick="cambiarTema('lakers')">
+                <img src="img/lakers.png" alt="Lakers" loading="lazy">
+            </button>
+
+            <button onclick="cambiarTema('music')">
+                <img src="img/janedoe.jpg" alt="Music" loading="lazy">
+            </button>
+        </div>
+
+        <div class="hobby-content glass reveal">
+            <div id="contenido">
+                <h3 data-i18n="hobby_sel_title">Selecciona un hobby</h3>
+                <p data-i18n="hobby_sel_desc">Haz clic en uno de los iconos para conocer más sobre mis intereses personales.</p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="about-carousel">
+
+        <h2 class="carousel-title reveal" data-i18n="car_main_title">MÁS SOBRE MÍ</h2>
+
+        <div class="carousel-container reveal">
+
+            <div class="carousel-track">
+                
+                <div class="carousel-slide active">
+                    <h3 data-i18n="car_1_title">Proyecto a Futuro</h3>
+                    <p data-i18n="car_1_desc">Mi objetivo principal es especializarme en programación orientada al desarrollo de videojuegos.</p>
+                </div>
+                
+                <div class="carousel-slide">
+                    <h3 data-i18n="car_2_title">Obsesión Productiva</h3>
+                    <p data-i18n="car_2_desc">Me gusta conservar y documentar todos mis proyectos importantes.</p>
+                </div>
+                
+                <div class="carousel-slide">
+                    <h3 data-i18n="car_3_title">Nuevo Hobby</h3>
+                    <p data-i18n="car_3_desc">Estoy trabajando en obtener el carnet de conducir.</p>
+                </div>
+                
+                <div class="carousel-slide">
+                    <h3 data-i18n="car_4_title">Mejoras Personales</h3>
+                    <p data-i18n="car_4_desc">Quiero perfeccionar mi nivel de piano.</p>
+                </div>
+
+            </div>
+
+            <button class="carousel-btn prev" onclick="moveSlide(-1)">❮</button>
+            <button class="carousel-btn next" onclick="moveSlide(1)">❯</button>
+
+        </div>
+
+        <div class="carousel-dots">
+            <span onclick="goToSlide(0)" class="dot active"></span>
+            <span onclick="goToSlide(1)" class="dot"></span>
+            <span onclick="goToSlide(2)" class="dot"></span>
+            <span onclick="goToSlide(3)" class="dot"></span>
+        </div>
+
+    </section>
+
+    <footer class="footer reveal">
+        <div class="footer-content">
+            <h3 data-i18n="contact_title">Contacto</h3>
+            <p><strong>Email:</strong> petertapia255@gmail.com</p>
+            <p><strong data-i18n="contact_phone">Teléfono:</strong> 633 517 058</p>
+            <p>
+                <strong>LinkedIn:</strong> 
+                <a href="https://www.linkedin.com/in/peter-michel-tapia-santana-6b2285349" target="_blank" data-i18n="contact_link">Pulsa aquí</a>
+            </p>
+            <p class="copyright">© 2026 Peter Tapia — <span data-i18n="contact_copy">Portfolio Profesional</span></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <div id="dino-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-btn" onclick="closeDino()">✖</span>
+            <h3 style="color: #00f0ff; margin-bottom: 10px;">T-Rex Runner (Mini)</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 15px;" data-i18n="game_dino">Pulsa ESPACIO o toca el lienzo para saltar</p>
+            
+            <canvas id="dino-canvas" width="600" height="150"></canvas>
+            
+            <p id="dino-score" style="margin-top: 10px; font-weight: bold;">Puntuación: 0</p>
+        </div>
+    </div>
+
+    <div id="adofai-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-btn" onclick="closeAdofai()">✖</span>
+            <h3 style="margin-bottom: 10px;">
+                <span style="color: #ff3300; text-shadow: 0 0 10px #ff3300;">Fire</span> & 
+                <span style="color: #00ccff; text-shadow: 0 0 10px #00ccff;">Ice</span> Mini
+            </h3>
+            <p style="font-size: 0.9rem; margin-bottom: 15px;" data-i18n="game_adofai">Pulsa ESPACIO justo cuando la esfera pase sobre el cuadrado gris.</p>
+            
+            <canvas id="adofai-canvas" width="400" height="300" style="background: #1a1a2e; border-radius: 8px; box-shadow: inset 0 0 15px rgba(0,0,0,0.8);"></canvas>
+            
+            <p id="adofai-score" style="margin-top: 10px; font-weight: bold; color: white;">Puntuación: 0</p>
+        </div>
+    </div>
+
+    <div id="mania-modal" class="modal">
+        <div class="modal-content glass" style="max-width: 500px;">
+            <span class="close-btn" onclick="closeMania()">✖</span>
+            <h3 style="margin-bottom: 5px; text-shadow: 0 0 10px #c24b99;">Neon Beats</h3>
+            <p style="font-size: 0.85rem; margin-bottom: 10px; opacity: 0.8;" data-i18n="game_mania">Pulsa <strong>D, F, J, K</strong> cuando las notas lleguen abajo.</p>
+            
+            <canvas id="mania-canvas" width="320" height="450" style="background: #0b0f14; border-radius: 8px; border: 2px solid #333; box-shadow: 0 0 20px rgba(0,0,0,0.8);"></canvas>
+            
+            <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                <p id="mania-score" style="font-weight: bold; color: #00f0ff;">Puntos: 0</p>
+                <p id="mania-combo" style="font-weight: bold; color: #12fa05;">Combo: 0</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
