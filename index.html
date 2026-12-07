@@ -1,213 +1,719 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Peter Michel | Portfolio</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-    
+
+    <!-- ==============================================================
+         METADATOS: título, descripción y vista previa al compartir
+         ============================================================== -->
+    <title>Peter Michel Tapia Santana | Portfolio</title>
+    <meta name="description" content="Portfolio de Peter Michel Tapia Santana, Técnico en Sistemas Microinformáticos y Redes: perfil profesional, proyectos, hobbies y contacto.">
+    <meta name="author" content="Peter Michel Tapia Santana">
+    <meta name="theme-color" content="#070b14">
+    <meta name="color-scheme" content="dark light">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Peter Michel Tapia Santana | Portfolio">
+    <meta property="og:description" content="Técnico en Sistemas Microinformáticos y Redes. Conoce mi perfil, mis proyectos y mis hobbies.">
+    <meta property="og:image" content="img/optimizadas/yo.jpg">
+    <meta property="og:locale" content="es_ES">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+    <!-- Aplica el tema y el idioma guardados ANTES de pintar la página (así no hay parpadeos) -->
+    <script>
+        (function () {
+            var html = document.documentElement;
+            html.classList.add("js");
+            try {
+                var theme = localStorage.getItem("portfolioTheme");
+                var lang = localStorage.getItem("portfolioLanguage");
+                if (theme === "light" || theme === "dark") html.setAttribute("data-theme", theme);
+                if (lang === "es" || lang === "en") html.setAttribute("lang", lang);
+            } catch (e) { /* localStorage no disponible (p. ej. navegación privada) */ }
+        })();
+    </script>
+
+    <!-- Tipografías: Space Grotesk (títulos), Inter (texto) y JetBrains Mono (detalles técnicos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+
     <link rel="stylesheet" href="style.css">
+
+    <!-- "defer": se descarga en paralelo y se ejecuta cuando el HTML ya está listo -->
+    <script src="script.js" defer></script>
 </head>
 <body>
 
-    <div class="language-selector">
-        <button class="lang-btn" onclick="toggleLanguageMenu()" title="Cambiar idioma">🌐</button>
-        
-        <div class="lang-menu" id="lang-menu">
-            <button onclick="changeLanguage('es')">🇪🇸 Español</button>
-            <button onclick="changeLanguage('en')">🇬🇧 English</button>
+    <!-- Enlace oculto para usuarios de teclado: salta directamente al contenido -->
+    <a class="skip-link" href="#contenido" data-i18n="skip">Saltar al contenido</a>
+
+
+    <!-- ==============================================================
+         SPRITE DE ICONOS SVG
+         Cada icono se define una vez y se reutiliza con <use href="#i-nombre">
+         ============================================================== -->
+    <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <!-- Marca personal -->
+        <symbol id="i-logo" viewBox="0 0 64 64">
+            <path d="M13 46V18h9a8.5 8.5 0 0 1 0 17h-9M36 18h16M44 18v28" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+
+        <!-- Interfaz -->
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+        <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></symbol>
+        <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+        <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+        <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></symbol>
+        <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M14 4.1 12 6M5.1 8l-2.9-.8M6 12l-1.9 2M7.2 2.2 8 5.1"/><path d="M9.04 9.69a.5.5 0 0 1 .65-.65l11 4.5a.5.5 0 0 1-.07.95l-4.35 1.04a1 1 0 0 0-.74.74l-1.04 4.35a.5.5 0 0 1-.95.07z"/></symbol>
+        <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+
+        <!-- Contacto -->
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+
+        <!-- Perfil y competencias -->
+        <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+        <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+        <symbol id="i-folder-code" viewBox="0 0 24 24"><path d="M10 10.5 8 13l2 2.5M14 10.5l2 2.5-2 2.5"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+        <symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8"/></symbol>
+        <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
+        <symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+        <symbol id="i-code" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16"/></symbol>
+        <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+        <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+
+        <!-- Hobbies y "Más sobre mí" -->
+        <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.68-7.26A4 4 0 0 0 17.32 5z"/></symbol>
+        <symbol id="i-basketball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M5.2 4.7a14 14 0 0 1 0 14.6M18.8 4.7a14 14 0 0 0 0 14.6"/></symbol>
+        <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+        <symbol id="i-piano" viewBox="0 0 24 24"><path d="M18.5 8c-1.4 0-2.6-.8-3.2-2A6.87 6.87 0 0 0 2 9v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-8.5C22 9.6 20.4 8 18.5 8"/><path d="M2 14h20M6 14v4M10 14v4M14 14v4M18 14v4"/></symbol>
+        <symbol id="i-keyboard" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h4M14 8h.01M18 8h.01M2 12h20M6 12v4M10 12v4M14 12v4M18 12v4"/></symbol>
+        <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M10.4 21.9a10 10 0 0 0 9.94-15.42M13.5 2.1a10 10 0 0 0-9.84 15.42"/></symbol>
+        <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+        <symbol id="i-archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></symbol>
+        <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></symbol>
+
+        <!-- Dinosaurio pixel art (relleno, no trazo) -->
+        <symbol id="i-dino" viewBox="-2 -2.5 24 24">
+            <path fill="currentColor" stroke="none" d="M10 0h8v1h-8zM9 1h2v1h-2zM12 1h7v1h-7zM9 2h10v1h-10zM9 3h10v1h-10zM9 4h5v1h-5zM9 5h8v1h-8zM0 6h1v1h-1zM8 6h5v1h-5zM0 7h1v1h-1zM7 7h6v1h-6zM0 8h2v1h-2zM6 8h10v1h-10zM0 9h3v1h-3zM5 9h8v1h-8zM15 9h1v1h-1zM0 10h13v1h-13zM0 11h13v1h-13zM1 12h11v1h-11zM2 13h9v1h-9zM3 14h7v1h-7zM4 15h3v1h-3zM8 15h2v1h-2zM4 16h2v1h-2zM9 16h1v1h-1zM4 17h1v1h-1zM9 17h1v1h-1zM4 18h2v1h-2zM9 18h2v1h-2z"/>
+        </symbol>
+    </svg>
+
+
+    <!-- ==============================================================
+         PANTALLA DE CARGA (entrada animada)
+         ============================================================== -->
+    <div class="loader" id="loader" aria-hidden="true">
+        <div class="loader__inner">
+            <svg class="loader__logo" viewBox="0 0 64 64">
+                <defs>
+                    <linearGradient id="loader-gradient" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#22d3ee"/>
+                        <stop offset=".5" stop-color="#3b82f6"/>
+                        <stop offset="1" stop-color="#8b5cf6"/>
+                    </linearGradient>
+                </defs>
+                <path class="loader__stroke loader__stroke--frame" pathLength="1" d="M19 3h26a16 16 0 0 1 16 16v26a16 16 0 0 1-16 16H19A16 16 0 0 1 3 45V19A16 16 0 0 1 19 3z"/>
+                <path class="loader__stroke loader__stroke--p" pathLength="1" d="M13 46V18h9a8.5 8.5 0 0 1 0 17h-9"/>
+                <path class="loader__stroke loader__stroke--t" pathLength="1" d="M36 18h16M44 18v28"/>
+            </svg>
+            <p class="loader__name">Peter Tapia</p>
+            <div class="loader__bar"><span></span></div>
         </div>
     </div>
 
-    <div id="loader">
-        <div class="loader-content">
-            <h1 class="loader-name">PETER TAPIA</h1>
-            <div class="loader-bar"></div>
+
+    <!-- ==============================================================
+         BARRA DE NAVEGACIÓN
+         ============================================================== -->
+    <header class="nav" id="nav">
+        <div class="nav__inner container">
+
+            <a href="#inicio" class="logo" aria-label="Peter Tapia">
+                <span class="logo__mark"><svg class="logo__svg" aria-hidden="true"><use href="#i-logo"/></svg></span>
+                <span class="logo__text">Peter Tapia</span>
+            </a>
+
+            <nav class="nav__menu" id="nav-menu" aria-label="Principal">
+                <ul class="nav__links">
+                    <li><a href="#inicio" class="nav__link" data-i18n="nav_home">Inicio</a></li>
+                    <li><a href="#sobre-mi" class="nav__link" data-i18n="nav_about">Sobre mí</a></li>
+                    <li><a href="#hobbies" class="nav__link" data-i18n="nav_hobbies">Hobbies</a></li>
+                    <li><a href="#mas" class="nav__link" data-i18n="nav_more">Más sobre mí</a></li>
+                    <li><a href="#contacto" class="nav__link" data-i18n="nav_contact">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav__actions">
+                <!-- Selector de idioma (la píldora se desliza según el idioma activo) -->
+                <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang_label">
+                    <button type="button" class="lang-switch__btn" data-lang="es" aria-pressed="true">ES</button>
+                    <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+
+                <!-- Botón de tema: muestra el sol en modo oscuro y la luna en modo claro -->
+                <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Activar modo claro">
+                    <svg class="icon theme-toggle__sun" aria-hidden="true"><use href="#i-sun"/></svg>
+                    <svg class="icon theme-toggle__moon" aria-hidden="true"><use href="#i-moon"/></svg>
+                </button>
+
+                <!-- Botón hamburguesa (solo en móvil y tablet) -->
+                <button type="button" class="icon-btn nav__burger" id="nav-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
-    </div>
-
-    <canvas id="particles"></canvas>
-
-    <header class="header reveal">
-        <h1 class="glow">PETER MICHEL</h1>
-        <h2>Tapia Santana</h2>
-        <p class="subtitle" data-i18n="subtitle">Técnico en Sistemas Microinformáticos y Redes</p>
-        <button class="theme-toggle" onclick="toggleTheme()" data-i18n="theme_btn">Modo Claro</button>
     </header>
 
-    <section class="info-section">
 
-        <div class="dropdown reveal">
-            <div class="dropdown-header" onclick="toggleDropdown(this)">
-                <h3 data-i18n="prof_title">Perfil Profesional</h3>
-            </div>
-            <div class="dropdown-content">
-                <h4 data-i18n="prof_sub">Sobre mí</h4>
-                <p data-i18n="prof_desc">Soy una persona responsable, constante y con gran interés por el aprendizaje continuo en el ámbito tecnológico. Me adapto bien a entornos de trabajo en equipo y me motiva resolver problemas técnicos de manera eficiente.</p>
-            </div>
-        </div>
+    <main id="contenido">
 
-        <div class="dropdown reveal">
-            <div class="dropdown-header" onclick="toggleDropdown(this)">
-                <h3 data-i18n="obj_title">Objetivo Profesional</h3>
-            </div>
-            <div class="dropdown-content">
-                <h4 data-i18n="obj_sub">Metas a futuro</h4>
-                <p data-i18n="obj_desc">Seguir desarrollándome en el sector tecnológico, especializándome en redes y sistemas, ampliando conocimientos en desarrollo y administración de infraestructuras.</p>
-            </div>
-        </div>
+        <!-- ==============================================================
+             HERO / PORTADA
+             ============================================================== -->
+        <section class="hero" id="inicio" aria-labelledby="hero-title">
+            <!-- Fondo animado: red de partículas conectadas (se dibuja con JS) -->
+            <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+            <div class="hero__glow" aria-hidden="true"></div>
 
-        <div class="dropdown reveal">
-            <div class="dropdown-header" onclick="toggleDropdown(this)">
-                <h3 data-i18n="proj_title">Proyectos Personales</h3>
-            </div>
-            <div class="dropdown-content">
-                <h4 data-i18n="proj_sub">Laboratorio IT y Desarrollo</h4>
-                <ul>
-                    <li data-i18n="proj_1"><strong>Desarrollo Web:</strong> Creación y maquetación de este portfolio interactivo (HTML, CSS, JS).</li>
-                    <li data-i18n="proj_2"><strong>Resolución de Problemas:</strong> Investigación y aprendizaje autodidacta de nuevas tecnologías.</li>
-                </ul>
-            </div>
-        </div>
+            <div class="hero__inner container">
+                <div class="hero__content">
+                    <p class="hero__eyebrow hero-anim" style="--d: 0">
+                        <span class="hero__dot" aria-hidden="true"></span>
+                        <span data-i18n="hero_hello">Hola, soy</span>
+                    </p>
 
-        <div class="dropdown reveal">
-            <div class="dropdown-header" onclick="toggleDropdown(this)">
-                <h3>;)</h3>
-            </div>
-            <div class="dropdown-content" style="text-align: center; justify-content: center; align-items: center;">
-                <h4 style="margin-bottom: 15px;" data-i18n="know_me">¡Conóceme!</h4>
-                <img src="img/Yo.jpg" alt="Peter Tapia" style="max-width: 100%; height: 200px; object-fit: cover; border-radius: 10px; box-shadow: 0 0 10px rgba(0,240,255,0.3);">
-            </div>
-        </div>
+                    <h1 class="hero__title hero-anim" id="hero-title" style="--d: 1">
+                        <span class="hero__name">Peter Michel</span>
+                        <span class="hero__surname">Tapia Santana</span>
+                    </h1>
 
-    </section>
+                    <p class="hero__role hero-anim" style="--d: 2">
+                        <svg class="icon" aria-hidden="true"><use href="#i-network"/></svg>
+                        <span data-i18n="hero_role">Técnico en Sistemas Microinformáticos y Redes</span>
+                    </p>
 
-    <section class="hobbies">
+                    <!-- Texto que se escribe solo (los lectores de pantalla leen la versión completa) -->
+                    <p class="hero__typed hero-anim" style="--d: 3">
+                        <span class="hero__prompt" aria-hidden="true">&gt;</span>
+                        <span aria-hidden="true" data-i18n="hero_typed_prefix">Me apasiona</span>
+                        <span class="typed" id="typed" aria-hidden="true"></span><span class="typed__caret" aria-hidden="true"></span>
+                        <span class="sr-only" data-i18n="hero_typed_sr">Me apasiona crear proyectos, resolver problemas, configurar redes y sistemas, programar videojuegos y aprender cada día.</span>
+                    </p>
 
-        <h2 class="hobbies-title reveal" data-i18n="hobbies_title">HOBBIES</h2>
+                    <div class="hero__cta hero-anim" style="--d: 4">
+                        <a href="#contacto" class="btn btn--primary">
+                            <span data-i18n="hero_cta_contact">Contactar</span>
+                            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+                        </a>
+                        <a href="#sobre-mi" class="btn btn--ghost" data-i18n="hero_cta_about">Conóceme</a>
+                    </div>
 
-        <div class="hobby-buttons reveal">
-            <button onclick="cambiarTema('minecraft')">
-                <img src="img/minecraft.png" alt="Minecraft" loading="lazy">
-            </button>
-
-            <button onclick="cambiarTema('lakers')">
-                <img src="img/lakers.png" alt="Lakers" loading="lazy">
-            </button>
-
-            <button onclick="cambiarTema('music')">
-                <img src="img/janedoe.jpg" alt="Music" loading="lazy">
-            </button>
-        </div>
-
-        <div class="hobby-content glass reveal">
-            <div id="contenido">
-                <h3 data-i18n="hobby_sel_title">Selecciona un hobby</h3>
-                <p data-i18n="hobby_sel_desc">Haz clic en uno de los iconos para conocer más sobre mis intereses personales.</p>
-            </div>
-        </div>
-
-    </section>
-
-    <section class="about-carousel">
-
-        <h2 class="carousel-title reveal" data-i18n="car_main_title">MÁS SOBRE MÍ</h2>
-
-        <div class="carousel-container reveal">
-
-            <div class="carousel-track">
-                
-                <div class="carousel-slide active">
-                    <h3 data-i18n="car_1_title">Proyecto a Futuro</h3>
-                    <p data-i18n="car_1_desc">Mi objetivo principal es especializarme en programación orientada al desarrollo de videojuegos.</p>
-                </div>
-                
-                <div class="carousel-slide">
-                    <h3 data-i18n="car_2_title">Obsesión Productiva</h3>
-                    <p data-i18n="car_2_desc">Me gusta conservar y documentar todos mis proyectos importantes.</p>
-                </div>
-                
-                <div class="carousel-slide">
-                    <h3 data-i18n="car_3_title">Nuevo Hobby</h3>
-                    <p data-i18n="car_3_desc">Estoy trabajando en obtener el carnet de conducir.</p>
-                </div>
-                
-                <div class="carousel-slide">
-                    <h3 data-i18n="car_4_title">Mejoras Personales</h3>
-                    <p data-i18n="car_4_desc">Quiero perfeccionar mi nivel de piano.</p>
+                    <ul class="hero__social hero-anim" style="--d: 5">
+                        <li>
+                            <a class="icon-btn" href="https://www.linkedin.com/in/peter-michel-tapia-santana-6b2285349" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                                <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="icon-btn" href="mailto:petertapia255@gmail.com" aria-label="Email">
+                                <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="icon-btn" href="tel:+34633517058" aria-label="Teléfono" data-i18n-attr="aria-label:contact_phone">
+                                <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+                            </a>
+                        </li>
+                    </ul>
                 </div>
 
+                <!-- Foto con anillo animado e iconos flotantes -->
+                <div class="hero__visual hero-anim" style="--d: 2">
+                    <div class="avatar">
+                        <span class="avatar__orbit" aria-hidden="true"></span>
+                        <span class="avatar__glow" aria-hidden="true"></span>
+                        <span class="avatar__ring" aria-hidden="true"></span>
+                        <img class="avatar__img" src="img/optimizadas/yo.jpg" alt="Foto de Peter Tapia" data-i18n-attr="alt:hero_photo_alt" width="600" height="600" fetchpriority="high" decoding="async">
+                        <span class="avatar__chip avatar__chip--1" aria-hidden="true"><svg class="icon"><use href="#i-network"/></svg></span>
+                        <span class="avatar__chip avatar__chip--2" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></span>
+                        <span class="avatar__chip avatar__chip--3" aria-hidden="true"><svg class="icon"><use href="#i-gamepad"/></svg></span>
+                        <span class="avatar__chip avatar__chip--4" aria-hidden="true"><svg class="icon"><use href="#i-music"/></svg></span>
+                    </div>
+                </div>
             </div>
 
-            <button class="carousel-btn prev" onclick="moveSlide(-1)">❮</button>
-            <button class="carousel-btn next" onclick="moveSlide(1)">❯</button>
+            <a href="#sobre-mi" class="hero__scroll" aria-hidden="true" tabindex="-1">
+                <span class="hero__mouse"></span>
+                <span data-i18n="hero_scroll">Desliza</span>
+            </a>
+        </section>
 
-        </div>
 
-        <div class="carousel-dots">
-            <span onclick="goToSlide(0)" class="dot active"></span>
-            <span onclick="goToSlide(1)" class="dot"></span>
-            <span onclick="goToSlide(2)" class="dot"></span>
-            <span onclick="goToSlide(3)" class="dot"></span>
-        </div>
+        <!-- ==============================================================
+             01 · SOBRE MÍ
+             ============================================================== -->
+        <section class="section" id="sobre-mi" aria-labelledby="about-title">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="section__kicker"><span>01</span><span data-i18n="about_kicker">Sobre mí</span></span>
+                    <h2 class="section__title" id="about-title" data-i18n="about_title">Quién soy</h2>
+                    <p class="section__lead" data-i18n="about_lead">Un técnico en sistemas y redes con ganas de seguir aprendiendo y de convertir ideas en proyectos reales.</p>
+                </header>
 
-    </section>
+                <!-- Rejilla tipo "bento": tarjetas de distintos tamaños -->
+                <div class="bento">
 
-    <footer class="footer reveal">
-        <div class="footer-content">
-            <h3 data-i18n="contact_title">Contacto</h3>
-            <p><strong>Email:</strong> petertapia255@gmail.com</p>
-            <p><strong data-i18n="contact_phone">Teléfono:</strong> 633 517 058</p>
-            <p>
-                <strong>LinkedIn:</strong> 
-                <a href="https://www.linkedin.com/in/peter-michel-tapia-santana-6b2285349" target="_blank" data-i18n="contact_link">Pulsa aquí</a>
+                    <article class="card card--wide spotlight reveal">
+                        <div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></div>
+                        <h3 class="card__title" data-i18n="prof_title">Perfil profesional</h3>
+                        <p class="card__subtitle" data-i18n="prof_sub">Sobre mí</p>
+                        <p class="card__text" data-i18n="prof_desc">Soy una persona responsable, constante y con gran interés por el aprendizaje continuo en el ámbito tecnológico. Me adapto bien a entornos de trabajo en equipo y me motiva resolver problemas técnicos de manera eficiente.</p>
+                        <ul class="chips">
+                            <li class="chip"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="trait_1">Responsable</span></li>
+                            <li class="chip"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="trait_2">Constante</span></li>
+                            <li class="chip"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="trait_3">Trabajo en equipo</span></li>
+                            <li class="chip"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="trait_4">Aprendizaje continuo</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="card spotlight reveal">
+                        <div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></div>
+                        <h3 class="card__title" data-i18n="obj_title">Objetivo profesional</h3>
+                        <p class="card__subtitle" data-i18n="obj_sub">Metas a futuro</p>
+                        <p class="card__text" data-i18n="obj_desc">Seguir desarrollándome en el sector tecnológico, especializándome en redes y sistemas, ampliando conocimientos en desarrollo y administración de infraestructuras.</p>
+                    </article>
+
+                    <article class="card spotlight reveal">
+                        <div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-folder-code"/></svg></div>
+                        <h3 class="card__title" data-i18n="proj_title">Proyectos personales</h3>
+                        <p class="card__subtitle" data-i18n="proj_sub">Laboratorio IT y desarrollo</p>
+                        <ul class="card__list">
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proj_1"><strong>Desarrollo web:</strong> creación y maquetación de este portfolio interactivo (HTML, CSS y JavaScript).</span></li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="proj_2"><strong>Resolución de problemas:</strong> investigación y aprendizaje autodidacta de nuevas tecnologías.</span></li>
+                        </ul>
+                    </article>
+
+                    <article class="card card--wide spotlight reveal">
+                        <div class="card__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></div>
+                        <h3 class="card__title" data-i18n="skills_title">Competencias e intereses</h3>
+                        <p class="card__subtitle" data-i18n="skills_sub">Lo que trabajo y lo que quiero dominar</p>
+                        <ul class="skills">
+                            <li class="skill"><svg class="icon" aria-hidden="true"><use href="#i-network"/></svg><span data-i18n="skill_net">Redes</span></li>
+                            <li class="skill"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg><span data-i18n="skill_sys">Sistemas</span></li>
+                            <li class="skill"><svg class="icon" aria-hidden="true"><use href="#i-cpu"/></svg><span data-i18n="skill_infra">Infraestructura IT</span></li>
+                            <li class="skill"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>HTML · CSS · JavaScript</span></li>
+                            <li class="skill"><svg class="icon" aria-hidden="true"><use href="#i-gamepad"/></svg><span data-i18n="skill_games">Desarrollo de videojuegos</span></li>
+                            <li class="skill"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg><span data-i18n="skill_problems">Resolución de problemas</span></li>
+                            <li class="skill"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="skill_learning">Autoaprendizaje</span></li>
+                        </ul>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==============================================================
+             02 · HOBBIES
+             ============================================================== -->
+        <section class="section hobbies" id="hobbies" aria-labelledby="hobbies-title">
+
+            <!-- Fondo dinámico: cada capa se activa al elegir su hobby (las imágenes se cargan al hacer clic) -->
+            <div class="hobbies__bg" aria-hidden="true">
+                <div class="hobbies__layer" data-layer="videojuegos"></div>
+                <div class="hobbies__layer" data-layer="baloncesto"></div>
+                <div class="hobbies__layer" data-layer="musica"></div>
+                <div class="hobbies__layer hobbies__layer--code" data-layer="proyectos"></div>
+            </div>
+
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="section__kicker"><span>02</span><span data-i18n="hobbies_kicker">Hobbies</span></span>
+                    <h2 class="section__title" id="hobbies-title" data-i18n="hobbies_title">Lo que me mueve</h2>
+                    <p class="section__lead" data-i18n="hobbies_lead">Elige un hobby para conocerme mejor. Algunos esconden sorpresas interactivas.</p>
+                </header>
+
+                <!-- Pestañas de hobbies -->
+                <div class="hobby-tabs reveal" role="tablist" aria-label="Hobbies">
+                    <button type="button" class="hobby-tab" role="tab" id="tab-videojuegos" aria-selected="false" aria-controls="panel-videojuegos"
+                            data-hobby="videojuegos" data-bg="img/optimizadas/minecraft-bg.jpg">
+                        <span class="hobby-tab__media hobby-tab__media--contain">
+                            <img src="img/optimizadas/minecraft.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                        </span>
+                        <span class="hobby-tab__label" data-i18n="hobby_mc_title">Videojuegos</span>
+                    </button>
+
+                    <button type="button" class="hobby-tab" role="tab" id="tab-baloncesto" aria-selected="false" aria-controls="panel-baloncesto"
+                            data-hobby="baloncesto" data-bg="img/optimizadas/basket-bg.jpg">
+                        <span class="hobby-tab__media hobby-tab__media--contain hobby-tab__media--light">
+                            <img src="img/optimizadas/lakers.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                        </span>
+                        <span class="hobby-tab__label" data-i18n="hobby_bb_title">Baloncesto</span>
+                    </button>
+
+                    <button type="button" class="hobby-tab" role="tab" id="tab-musica" aria-selected="false" aria-controls="panel-musica"
+                            data-hobby="musica" data-bg="img/optimizadas/janedoe-bg.jpg">
+                        <span class="hobby-tab__media">
+                            <img src="img/optimizadas/janedoe.jpg" alt="" width="256" height="256" loading="lazy" decoding="async">
+                        </span>
+                        <span class="hobby-tab__label" data-i18n="hobby_mu_title">Música</span>
+                    </button>
+
+                    <button type="button" class="hobby-tab" role="tab" id="tab-proyectos" aria-selected="false" aria-controls="panel-proyectos"
+                            data-hobby="proyectos">
+                        <span class="hobby-tab__media hobby-tab__media--code">
+                            <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+                        </span>
+                        <span class="hobby-tab__label" data-i18n="hobby_pr_title">Crear proyectos</span>
+                        <span class="hobby-tab__badge" data-i18n="badge_new">Nuevo</span>
+                    </button>
+                </div>
+
+                <!-- Paneles de contenido (solo se muestra uno a la vez) -->
+                <div class="hobby-panels reveal">
+
+                    <!-- Estado inicial -->
+                    <div class="hobby-panel hobby-panel--empty" id="panel-inicio">
+                        <span class="hobby-panel__hint-icon"><svg class="icon" aria-hidden="true"><use href="#i-pointer"/></svg></span>
+                        <h3 data-i18n="hobby_sel_title">Selecciona un hobby</h3>
+                        <p data-i18n="hobby_sel_desc">Haz clic en una de las tarjetas para descubrir mis intereses personales.</p>
+                    </div>
+
+                    <!-- Videojuegos + minijuegos -->
+                    <div class="hobby-panel" role="tabpanel" id="panel-videojuegos" aria-labelledby="tab-videojuegos" hidden>
+                        <div class="hobby-panel__head">
+                            <span class="hobby-panel__icon"><svg class="icon" aria-hidden="true"><use href="#i-gamepad"/></svg></span>
+                            <h3 data-i18n="hobby_mc_title">Videojuegos</h3>
+                        </div>
+                        <p class="hobby-panel__text" data-i18n="hobby_mc_desc">Desde pequeño los videojuegos han sido una parte importante de mi vida. No solo los veo como entretenimiento, sino como una herramienta de creatividad, lógica y resolución de problemas.</p>
+
+                        <h4 class="hobby-panel__subtitle" data-i18n="games_title">Prueba mis minijuegos</h4>
+                        <div class="games">
+                            <button type="button" class="game-card spotlight" data-game="dino" style="--game-rgb: 34, 211, 238">
+                                <span class="game-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-dino"/></svg></span>
+                                <span class="game-card__body">
+                                    <span class="game-card__name">Dino Runner</span>
+                                    <span class="game-card__desc" data-i18n="game_dino_short">Salta cactus y esquiva pterodáctilos</span>
+                                </span>
+                                <svg class="icon game-card__play" aria-hidden="true"><use href="#i-play"/></svg>
+                            </button>
+
+                            <button type="button" class="game-card spotlight" data-game="adofai" style="--game-rgb: 255, 106, 61">
+                                <span class="game-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-orbit"/></svg></span>
+                                <span class="game-card__body">
+                                    <span class="game-card__name">Fire &amp; Ice</span>
+                                    <span class="game-card__desc" data-i18n="game_adofai_short">Sigue el ritmo entre fuego y hielo</span>
+                                </span>
+                                <svg class="icon game-card__play" aria-hidden="true"><use href="#i-play"/></svg>
+                            </button>
+
+                            <button type="button" class="game-card spotlight" data-game="mania" style="--game-rgb: 232, 121, 249">
+                                <span class="game-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg></span>
+                                <span class="game-card__body">
+                                    <span class="game-card__name">Neon Beats</span>
+                                    <span class="game-card__desc" data-i18n="game_mania_short">Pulsa las notas a tiempo</span>
+                                </span>
+                                <svg class="icon game-card__play" aria-hidden="true"><use href="#i-play"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Baloncesto -->
+                    <div class="hobby-panel" role="tabpanel" id="panel-baloncesto" aria-labelledby="tab-baloncesto" hidden>
+                        <div class="hobby-panel__head">
+                            <span class="hobby-panel__icon"><svg class="icon" aria-hidden="true"><use href="#i-basketball"/></svg></span>
+                            <h3 data-i18n="hobby_bb_title">Baloncesto</h3>
+                        </div>
+                        <p class="hobby-panel__text" data-i18n="hobby_bb_desc">Los deportes siempre han sido parte de mi vida y son una de las cosas de las que puedo estar orgulloso de decir que se me dan muy bien.</p>
+                        <ul class="chips">
+                            <li class="chip"><svg class="icon" aria-hidden="true"><use href="#i-basketball"/></svg><span data-i18n="bb_chip_1">Fan de Los Angeles Lakers</span></li>
+                            <li class="chip"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span data-i18n="bb_chip_2">Deporte de equipo</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Música + piano digital -->
+                    <div class="hobby-panel" role="tabpanel" id="panel-musica" aria-labelledby="tab-musica" hidden>
+                        <div class="hobby-panel__head">
+                            <span class="hobby-panel__icon"><svg class="icon" aria-hidden="true"><use href="#i-music"/></svg></span>
+                            <h3 data-i18n="hobby_mu_title">Música</h3>
+                        </div>
+                        <p class="hobby-panel__text" data-i18n="hobby_mu_desc">La música es una fuente constante de inspiración. Aprendí piano por curiosidad y se convirtió en una pasión personal. La música de artistas japoneses me encanta.</p>
+
+                        <h4 class="hobby-panel__subtitle" data-i18n="piano_title">Toca el piano</h4>
+                        <div class="piano" id="piano" role="group" aria-label="Piano digital" data-i18n-attr="aria-label:piano_label">
+                            <button type="button" class="piano__key piano__key--white" data-note="a"><span class="piano__note" data-i18n="note_c">Do</span><kbd>A</kbd></button>
+                            <button type="button" class="piano__key piano__key--black" data-note="w"><span class="sr-only" data-i18n="note_cs">Do sostenido</span><kbd>W</kbd></button>
+                            <button type="button" class="piano__key piano__key--white" data-note="s"><span class="piano__note" data-i18n="note_d">Re</span><kbd>S</kbd></button>
+                            <button type="button" class="piano__key piano__key--black" data-note="e"><span class="sr-only" data-i18n="note_ds">Re sostenido</span><kbd>E</kbd></button>
+                            <button type="button" class="piano__key piano__key--white" data-note="d"><span class="piano__note" data-i18n="note_e">Mi</span><kbd>D</kbd></button>
+                            <button type="button" class="piano__key piano__key--white" data-note="f"><span class="piano__note" data-i18n="note_f">Fa</span><kbd>F</kbd></button>
+                            <button type="button" class="piano__key piano__key--black" data-note="t"><span class="sr-only" data-i18n="note_fs">Fa sostenido</span><kbd>T</kbd></button>
+                            <button type="button" class="piano__key piano__key--white" data-note="g"><span class="piano__note" data-i18n="note_g">Sol</span><kbd>G</kbd></button>
+                            <button type="button" class="piano__key piano__key--black" data-note="y"><span class="sr-only" data-i18n="note_gs">Sol sostenido</span><kbd>Y</kbd></button>
+                            <button type="button" class="piano__key piano__key--white" data-note="h"><span class="piano__note" data-i18n="note_a">La</span><kbd>H</kbd></button>
+                            <button type="button" class="piano__key piano__key--black" data-note="u"><span class="sr-only" data-i18n="note_as">La sostenido</span><kbd>U</kbd></button>
+                            <button type="button" class="piano__key piano__key--white" data-note="j"><span class="piano__note" data-i18n="note_b">Si</span><kbd>J</kbd></button>
+                            <button type="button" class="piano__key piano__key--white" data-note="k"><span class="piano__note" data-i18n="note_c">Do</span><kbd>K</kbd></button>
+                        </div>
+                        <p class="piano-hint">
+                            <svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg>
+                            <span data-i18n="piano_hint">Usa el ratón, el dedo o el teclado (teclas A – K)</span>
+                        </p>
+                    </div>
+
+                    <!-- Crear proyectos (nuevo hobby) -->
+                    <div class="hobby-panel" role="tabpanel" id="panel-proyectos" aria-labelledby="tab-proyectos" hidden>
+                        <div class="hobby-panel__head">
+                            <span class="hobby-panel__icon"><svg class="icon" aria-hidden="true"><use href="#i-lightbulb"/></svg></span>
+                            <h3 data-i18n="hobby_pr_title">Crear proyectos</h3>
+                        </div>
+                        <p class="hobby-panel__text" data-i18n="hobby_pr_desc">Mi hobby favorito ahora mismo: coger una idea y convertirla en algo real. Disfruto diseñando, programando y documentando cada paso, y en cada proyecto aprendo algo nuevo. Esta web es uno de ellos.</p>
+
+                        <h4 class="hobby-panel__subtitle" data-i18n="projects_title">Algunos de mis proyectos</h4>
+                        <ul class="projects">
+                            <li class="project spotlight">
+                                <span class="project__icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></span>
+                                <h5 class="project__name" data-i18n="project_1_name">Portfolio interactivo</h5>
+                                <p class="project__desc" data-i18n="project_1_desc">Esta misma web: responsiva, bilingüe y con modo claro y oscuro.</p>
+                                <ul class="project__tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                            </li>
+                            <li class="project spotlight">
+                                <span class="project__icon"><svg class="icon" aria-hidden="true"><use href="#i-gamepad"/></svg></span>
+                                <h5 class="project__name" data-i18n="project_2_name">Minijuegos en Canvas</h5>
+                                <p class="project__desc" data-i18n="project_2_desc">Dino Runner, Fire &amp; Ice y Neon Beats, jugables desde la pestaña de videojuegos.</p>
+                                <ul class="project__tags"><li>JavaScript</li><li>Canvas</li></ul>
+                            </li>
+                            <li class="project spotlight">
+                                <span class="project__icon"><svg class="icon" aria-hidden="true"><use href="#i-piano"/></svg></span>
+                                <h5 class="project__name" data-i18n="project_3_name">Piano digital</h5>
+                                <p class="project__desc" data-i18n="project_3_desc">Un sintetizador que se toca con el ratón, el dedo o el teclado.</p>
+                                <ul class="project__tags"><li>Web Audio API</li></ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==============================================================
+             03 · MÁS SOBRE MÍ (carrusel)
+             ============================================================== -->
+        <section class="section section--alt" id="mas" aria-labelledby="more-title">
+            <div class="container">
+                <header class="section__head reveal">
+                    <span class="section__kicker"><span>03</span><span data-i18n="more_kicker">Más sobre mí</span></span>
+                    <h2 class="section__title" id="more-title" data-i18n="car_main_title">Metas y curiosidades</h2>
+                    <p class="section__lead" data-i18n="more_lead">Retos personales, manías productivas y lo que está por venir.</p>
+                </header>
+
+                <div class="carousel reveal" id="carousel" role="region" aria-roledescription="carrusel" aria-label="Más sobre mí" data-i18n-attr="aria-label:more_kicker" tabindex="0">
+                    <div class="carousel__viewport">
+                        <div class="carousel__track">
+
+                            <article class="carousel__slide">
+                                <span class="carousel__num" aria-hidden="true">01</span>
+                                <span class="carousel__icon"><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg></span>
+                                <h3 data-i18n="car_1_title">Proyecto a futuro</h3>
+                                <p data-i18n="car_1_desc">Mi objetivo principal es especializarme en programación orientada al desarrollo de videojuegos.</p>
+                            </article>
+
+                            <article class="carousel__slide">
+                                <span class="carousel__num" aria-hidden="true">02</span>
+                                <span class="carousel__icon"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg></span>
+                                <h3 data-i18n="car_2_title">Obsesión productiva</h3>
+                                <p data-i18n="car_2_desc">Me gusta conservar y documentar todos mis proyectos importantes.</p>
+                            </article>
+
+                            <article class="carousel__slide">
+                                <span class="carousel__num" aria-hidden="true">03</span>
+                                <span class="carousel__icon"><svg class="icon" aria-hidden="true"><use href="#i-lightbulb"/></svg></span>
+                                <h3 data-i18n="car_3_title">Nuevo hobby</h3>
+                                <p data-i18n="car_3_desc">Crear mis propios proyectos: webs, minijuegos y cualquier idea que se me ocurra. Disfruto llevándolos desde cero hasta verlos funcionar.</p>
+                            </article>
+
+                            <article class="carousel__slide">
+                                <span class="carousel__num" aria-hidden="true">04</span>
+                                <span class="carousel__icon"><svg class="icon" aria-hidden="true"><use href="#i-piano"/></svg></span>
+                                <h3 data-i18n="car_4_title">Mejoras personales</h3>
+                                <p data-i18n="car_4_desc">Quiero perfeccionar mi nivel de piano.</p>
+                            </article>
+
+                        </div>
+                    </div>
+
+                    <div class="carousel__controls">
+                        <button type="button" class="icon-btn carousel__arrow" data-dir="-1" aria-label="Anterior" data-i18n-attr="aria-label:car_prev">
+                            <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+                        </button>
+                        <div class="carousel__dots"><!-- Los puntos se generan con JS --></div>
+                        <button type="button" class="icon-btn carousel__arrow" data-dir="1" aria-label="Siguiente" data-i18n-attr="aria-label:car_next">
+                            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==============================================================
+             04 · CONTACTO
+             ============================================================== -->
+        <section class="section contact" id="contacto" aria-labelledby="contact-title">
+            <div class="container">
+                <header class="section__head section__head--center reveal">
+                    <span class="section__kicker"><span>04</span><span data-i18n="contact_kicker">Contacto</span></span>
+                    <h2 class="section__title" id="contact-title" data-i18n="contact_title">¿Hablamos?</h2>
+                    <p class="section__lead" data-i18n="contact_lead">¿Tienes una propuesta, una idea o simplemente quieres hablar de tecnología? Escríbeme por el medio que prefieras.</p>
+                </header>
+
+                <div class="contact__grid">
+                    <div class="contact-card spotlight reveal">
+                        <span class="contact-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+                        <span class="contact-card__label" data-i18n="contact_email">Email</span>
+                        <a class="contact-card__value" href="mailto:petertapia255@gmail.com">petertapia255@<wbr>gmail.com</a>
+                        <button type="button" class="icon-btn contact-card__action" id="copy-email" data-copy="petertapia255@gmail.com" aria-label="Copiar email" data-i18n-attr="aria-label:contact_copy_btn">
+                            <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+                        </button>
+                    </div>
+
+                    <div class="contact-card spotlight reveal">
+                        <span class="contact-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+                        <span class="contact-card__label" data-i18n="contact_phone">Teléfono</span>
+                        <a class="contact-card__value" href="tel:+34633517058">633 517 058</a>
+                        <span class="contact-card__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"/></svg></span>
+                    </div>
+
+                    <div class="contact-card spotlight reveal">
+                        <span class="contact-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></span>
+                        <span class="contact-card__label">LinkedIn</span>
+                        <a class="contact-card__value" href="https://www.linkedin.com/in/peter-michel-tapia-santana-6b2285349" target="_blank" rel="noopener noreferrer" data-i18n="contact_link">Ver perfil</a>
+                        <span class="contact-card__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up-right"/></svg></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ==============================================================
+         PIE DE PÁGINA
+         ============================================================== -->
+    <footer class="footer">
+        <div class="footer__inner container">
+            <a href="#inicio" class="logo" aria-label="Peter Tapia">
+                <span class="logo__mark"><svg class="logo__svg" aria-hidden="true"><use href="#i-logo"/></svg></span>
+                <span class="logo__text">Peter Tapia</span>
+            </a>
+            <p class="footer__copy">© <span id="year">2026</span> Peter Tapia · <span data-i18n="contact_copy">Portfolio profesional</span></p>
+            <p class="footer__made">
+                <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+                <span data-i18n="footer_made">Hecho con HTML, CSS y JavaScript</span>
             </p>
-            <p class="copyright">© 2026 Peter Tapia — <span data-i18n="contact_copy">Portfolio Profesional</span></p>
         </div>
     </footer>
 
-    <script src="script.js"></script>
 
-    <div id="dino-modal" class="modal">
-        <div class="modal-content glass">
-            <span class="close-btn" onclick="closeDino()">✖</span>
-            <h3 style="color: #00f0ff; margin-bottom: 10px;">T-Rex Runner (Mini)</h3>
-            <p style="font-size: 0.9rem; margin-bottom: 15px;" data-i18n="game_dino">Pulsa ESPACIO o toca el lienzo para saltar</p>
-            
-            <canvas id="dino-canvas" width="600" height="150"></canvas>
-            
-            <p id="dino-score" style="margin-top: 10px; font-weight: bold;">Puntuación: 0</p>
-        </div>
-    </div>
+    <!-- ==============================================================
+         ELEMENTOS FLOTANTES
+         ============================================================== -->
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
 
-    <div id="adofai-modal" class="modal">
-        <div class="modal-content glass">
-            <span class="close-btn" onclick="closeAdofai()">✖</span>
-            <h3 style="margin-bottom: 10px;">
-                <span style="color: #ff3300; text-shadow: 0 0 10px #ff3300;">Fire</span> & 
-                <span style="color: #00ccff; text-shadow: 0 0 10px #00ccff;">Ice</span> Mini
-            </h3>
-            <p style="font-size: 0.9rem; margin-bottom: 15px;" data-i18n="game_adofai">Pulsa ESPACIO justo cuando la esfera pase sobre el cuadrado gris.</p>
-            
-            <canvas id="adofai-canvas" width="400" height="300" style="background: #1a1a2e; border-radius: 8px; box-shadow: inset 0 0 15px rgba(0,0,0,0.8);"></canvas>
-            
-            <p id="adofai-score" style="margin-top: 10px; font-weight: bold; color: white;">Puntuación: 0</p>
-        </div>
-    </div>
+    <button type="button" class="icon-btn to-top" id="to-top" aria-label="Volver arriba" data-i18n-attr="aria-label:to_top">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+    </button>
 
-    <div id="mania-modal" class="modal">
-        <div class="modal-content glass" style="max-width: 500px;">
-            <span class="close-btn" onclick="closeMania()">✖</span>
-            <h3 style="margin-bottom: 5px; text-shadow: 0 0 10px #c24b99;">Neon Beats</h3>
-            <p style="font-size: 0.85rem; margin-bottom: 10px; opacity: 0.8;" data-i18n="game_mania">Pulsa <strong>D, F, J, K</strong> cuando las notas lleguen abajo.</p>
-            
-            <canvas id="mania-canvas" width="320" height="450" style="background: #0b0f14; border-radius: 8px; border: 2px solid #333; box-shadow: 0 0 20px rgba(0,0,0,0.8);"></canvas>
-            
-            <div style="display: flex; justify-content: space-between; margin-top: 10px;">
-                <p id="mania-score" style="font-weight: bold; color: #00f0ff;">Puntos: 0</p>
-                <p id="mania-combo" style="font-weight: bold; color: #12fa05;">Combo: 0</p>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+    <!-- ==============================================================
+         MODALES DE MINIJUEGOS
+         ============================================================== -->
+
+    <!-- Dino Runner -->
+    <div class="modal" id="modal-dino" role="dialog" aria-modal="true" aria-labelledby="modal-dino-title" hidden>
+        <div class="modal__backdrop" data-close></div>
+        <div class="modal__dialog" tabindex="-1" style="--game-rgb: 34, 211, 238">
+            <header class="modal__head">
+                <span class="modal__icon"><svg class="icon" aria-hidden="true"><use href="#i-dino"/></svg></span>
+                <div class="modal__titles">
+                    <h3 class="modal__title" id="modal-dino-title">Dino Runner</h3>
+                    <p class="modal__hint" data-i18n="game_dino">Salta con ESPACIO o tocando la pantalla · Agáchate con ↓</p>
+                </div>
+                <button type="button" class="icon-btn modal__close" data-close aria-label="Cerrar" data-i18n-attr="aria-label:game_close">
+                    <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+                </button>
+            </header>
+            <div class="modal__stage" style="--ratio: 3">
+                <canvas class="game-canvas" id="dino-canvas" width="600" height="200" tabindex="0"></canvas>
             </div>
+            <footer class="modal__stats">
+                <span><span data-i18n="game_score">Puntuación</span>: <strong id="dino-score">0</strong></span>
+                <span class="modal__best"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg><span data-i18n="game_best">Récord</span>: <strong id="dino-best">0</strong></span>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Fire & Ice -->
+    <div class="modal" id="modal-adofai" role="dialog" aria-modal="true" aria-labelledby="modal-adofai-title" hidden>
+        <div class="modal__backdrop" data-close></div>
+        <div class="modal__dialog modal__dialog--narrow" tabindex="-1" style="--game-rgb: 255, 106, 61">
+            <header class="modal__head">
+                <span class="modal__icon"><svg class="icon" aria-hidden="true"><use href="#i-orbit"/></svg></span>
+                <div class="modal__titles">
+                    <h3 class="modal__title" id="modal-adofai-title"><span class="text-fire">Fire</span> &amp; <span class="text-ice">Ice</span></h3>
+                    <p class="modal__hint" data-i18n="game_adofai">Pulsa ESPACIO o toca justo cuando la esfera llegue a la casilla iluminada</p>
+                </div>
+                <button type="button" class="icon-btn modal__close" data-close aria-label="Cerrar" data-i18n-attr="aria-label:game_close">
+                    <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+                </button>
+            </header>
+            <div class="modal__stage" style="--ratio: 1.3333">
+                <canvas class="game-canvas" id="adofai-canvas" width="400" height="300" tabindex="0"></canvas>
+            </div>
+            <footer class="modal__stats">
+                <span><span data-i18n="game_score">Puntuación</span>: <strong id="adofai-score">0</strong></span>
+                <span class="modal__best"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg><span data-i18n="game_best">Récord</span>: <strong id="adofai-best">0</strong></span>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Neon Beats -->
+    <div class="modal" id="modal-mania" role="dialog" aria-modal="true" aria-labelledby="modal-mania-title" hidden>
+        <div class="modal__backdrop" data-close></div>
+        <div class="modal__dialog modal__dialog--narrow" tabindex="-1" style="--game-rgb: 232, 121, 249">
+            <header class="modal__head">
+                <span class="modal__icon"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg></span>
+                <div class="modal__titles">
+                    <h3 class="modal__title" id="modal-mania-title">Neon Beats</h3>
+                    <p class="modal__hint" data-i18n="game_mania">Pulsa <strong>D F J K</strong> (o toca los carriles) cuando las notas lleguen a la línea</p>
+                </div>
+                <button type="button" class="icon-btn modal__close" data-close aria-label="Cerrar" data-i18n-attr="aria-label:game_close">
+                    <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+                </button>
+            </header>
+            <div class="modal__stage" style="--ratio: .75">
+                <canvas class="game-canvas" id="mania-canvas" width="360" height="480" tabindex="0"></canvas>
+            </div>
+            <footer class="modal__stats">
+                <span><span data-i18n="game_score">Puntuación</span>: <strong id="mania-score">0</strong></span>
+                <span><span data-i18n="game_combo">Combo</span>: <strong id="mania-combo">0</strong></span>
+                <span class="modal__best"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg><strong id="mania-best">0</strong></span>
+            </footer>
         </div>
     </div>
 
