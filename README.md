@@ -75,7 +75,7 @@ En la sección de hobbies hay sorpresas interactivas, programadas desde cero con
   <img src="img/capturas/juegos.jpg" width="49%" alt="Minijuego Dino Runner abierto en la web">
 </p>
 
-## 🛠 Tecnologías
+## 🧰 Tecnologías
 
 - **HTML5 semántico**, con un sprite de iconos SVG propio dentro de la página (sin librerías de iconos).
 - **CSS moderno**: variables para los temas, Grid, Flexbox, `clamp()` para tamaños fluidos, máscaras y animaciones.
